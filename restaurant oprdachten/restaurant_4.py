@@ -1,7 +1,7 @@
 # Restaurant-opdracht 4
 # Extra menu-optie: de bestelling tot nu toe bekijken.
 
-RESTAURANT_NAAM = "Restaurant Erik"
+RESTAURANT_NAAM = "Restaurant Jens"
 
 menu = {
     "pizza": (12.50, 20),

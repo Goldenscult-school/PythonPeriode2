@@ -2,7 +2,7 @@
 # De bestelling wordt in een lijst bijgehouden. Bij afronden wordt de lijst
 # met het totale bedrag getoond.
 
-RESTAURANT_NAAM = "Restaurant Erik"
+RESTAURANT_NAAM = "Restaurant Jens"
 
 menu = {
     "pizza": (12.50, 20),

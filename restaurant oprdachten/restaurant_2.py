@@ -1,7 +1,7 @@
 # Restaurant-opdracht 2
 # De waarde van elk menu-item is nu een tuple: (prijs, bereidingstijd in minuten).
 
-RESTAURANT_NAAM = "Restaurant Erik"
+RESTAURANT_NAAM = "Restaurant Jens"
 
 menu = {
     "pizza": (12.50, 20),

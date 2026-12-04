@@ -1,7 +1,7 @@
 # Restaurant-opdracht 1
 # Een eenvoudig bestelprogramma met een dictionary als menukaart.
 
-RESTAURANT_NAAM = "Restaurant Erik"
+RESTAURANT_NAAM = "Restaurant Jens"
 
 menu = {
     "pizza": 12.50,

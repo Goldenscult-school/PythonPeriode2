@@ -2,7 +2,7 @@
 # Uitverkochte gerechten staan in een set. Ze worden duidelijk gemarkeerd
 # in het menu en kunnen niet worden besteld.
 
-RESTAURANT_NAAM = "Restaurant Erik"
+RESTAURANT_NAAM = "Restaurant Jens"
 
 menu = {
     "pizza": (12.50, 20),

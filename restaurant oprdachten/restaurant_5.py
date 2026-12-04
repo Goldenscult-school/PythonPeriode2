@@ -2,7 +2,7 @@
 # De klant kiest ook het aantal porties. Herhaalde gerechten worden
 # samengevoegd, zodat de bestelling overzichtelijk blijft.
 
-RESTAURANT_NAAM = "Restaurant Erik"
+RESTAURANT_NAAM = "Restaurant Jens"
 
 menu = {
     "pizza": (12.50, 20),
