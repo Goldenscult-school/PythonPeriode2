@@ -1,10 +1,4 @@
-# Schoolfeest-opdracht
-# Een gebruiker kan via een keuzemenu een feest organiseren.
-#
-# Technieken die gebruikt worden:
-# - een set voor de aanmeldingen (voorkomt dubbele namen)
-# - een list met tuples voor de playlist (nummers mogen dubbel voorkomen)
-# - een dictionary voor de status per persoon: naam -> (betaald, aanwezig)
+
 
 aanmeldingen = set()
 playlist = []  # tuples van de vorm (artiest, titel)
@@ -12,7 +6,6 @@ status = {}    # naam -> (betaald, aanwezig)
 
 
 def normaliseer_naam(naam):
-    """Maak een naam schoon en zet hem netjes met hoofdletters."""
     return " ".join(naam.strip().split()).title()
 
 
@@ -29,7 +22,6 @@ def toon_menu():
 
 
 def registreer_aanmeldingen():
-    """Vraag om komma gescheiden namen en voeg ze toe aan de set."""
     invoer = input("Geef de namen op, gescheiden door komma's:\n> ")
 
     namen = [normaliseer_naam(deel) for deel in invoer.split(",")]
@@ -49,7 +41,6 @@ def registreer_aanmeldingen():
 
 
 def bekijk_aanmeldingen():
-    """Print alle aangemelde personen onder elkaar."""
     print("\n--- Aanmeldingen ---")
 
     if not aanmeldingen:
@@ -61,7 +52,6 @@ def bekijk_aanmeldingen():
 
 
 def voeg_nummer_toe():
-    """Voeg een nummer onderaan de playlist toe."""
     titel = input("Wat is de titel van het nummer?\n> ").strip()
     artiest = input("Wat is de artiest?\n> ").strip()
 
@@ -74,7 +64,6 @@ def voeg_nummer_toe():
 
 
 def bekijk_playlist():
-    """Print de hele playlist."""
     print("\n--- Playlist ---")
 
     if not playlist:
@@ -86,7 +75,6 @@ def bekijk_playlist():
 
 
 def verwerk_betaling():
-    """Zet de betaald-status van een aangemeld persoon op True."""
     naam = normaliseer_naam(input("Voor welke persoon is er betaald?\n> "))
 
     if naam not in aanmeldingen:
@@ -104,9 +92,8 @@ def verwerk_betaling():
 
 
 def verwerk_aanwezigheid():
-    """Zet de aanwezig-status van een aangemeld persoon op True."""
     naam = normaliseer_naam(input("Welke persoon is aangekomen op het feest?\n> "))
-
+    
     if naam not in aanmeldingen:
         print(f"{naam} is niet aangemeld, dus kan niet als aanwezig worden gezet.")
         return
@@ -122,7 +109,6 @@ def verwerk_aanwezigheid():
 
 
 def bekijk_status():
-    """Toon of een persoon aangemeld, betaald en aanwezig is."""
     naam = normaliseer_naam(input("Voor welke naam wil je de status zien?\n> "))
 
     if naam not in aanmeldingen:
@@ -136,34 +122,32 @@ def bekijk_status():
     print(f"Aanwezig:  {'ja' if aanwezig else 'nee'}")
 
 
-def main():
-    print("Welkom bij het schoolfeest!")
 
-    while True:
-        toon_menu()
-        keuze = input("Kies je optie: ").strip()
+print("Welkom bij het schoolfeest!")
 
-        match keuze:
-            case "1":
-                registreer_aanmeldingen()
-            case "2":
-                bekijk_aanmeldingen()
-            case "3":
-                voeg_nummer_toe()
-            case "4":
-                bekijk_playlist()
-            case "5":
-                verwerk_betaling()
-            case "6":
-                verwerk_aanwezigheid()
-            case "7":
-                bekijk_status()
-            case "8":
-                print("Einde programma. Tot op het schoolfeest!")
-                break
-            case _:
-                print("Ongeldige input. Kies een nummer van 1 tot en met 8.")
+while True:
+    toon_menu()
+    keuze = input("Kies je optie: ").strip()
+
+    match keuze:
+        case "1":
+            registreer_aanmeldingen()
+        case "2":
+            bekijk_aanmeldingen()
+        case "3":
+            voeg_nummer_toe()
+        case "4":
+            bekijk_playlist()
+        case "5":
+            verwerk_betaling()
+        case "6":
+            verwerk_aanwezigheid()
+        case "7":
+            bekijk_status()
+        case "8":
+            print("Einde programma. Tot op het schoolfeest!")
+            break
+        case _:
+            print("Ongeldige input. Kies een nummer van 1 tot en met 8.")
 
 
-if __name__ == "__main__":
-    main()
